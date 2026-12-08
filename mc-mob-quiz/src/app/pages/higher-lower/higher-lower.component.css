@@ -72,3 +72,8 @@
   overflow: hidden;
   clip: rect(0 0 0 0);
 }
+
+.play-again:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}

@@ -1,1 +1,67 @@
-<p>flashcards works!</p>
+<section class="flash">
+  <h1>Recipe Flashcards</h1>
+
+  <div class="filters" role="group" aria-label="Item category">
+    @for (c of categories; track c) {
+      <button type="button" class="filter"
+              [class.active]="category() === c"
+              [attr.aria-pressed]="category() === c"
+              (click)="setCategory(c)">{{ c }}</button>
+    }
+  </div>
+
+  @if (loading()) {
+    <p>Loading items…</p>
+  } @else if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  } @else if (finished()) {
+    <div class="done">
+      <h2>Deck complete!</h2>
+      <p>Got it: {{ gotIt() }} · Still learning: {{ learning() }}</p>
+      <button type="button" class="action" (click)="restart()">Shuffle and go again</button>
+    </div>
+  } @else if (current()) {
+    <p class="progress">Card {{ index() + 1 }} of {{ cards().length }}</p>
+
+    <button type="button" class="card" (click)="flip()"
+            [attr.aria-label]="flipped() ? 'Hide recipe for ' + current()!.name : 'Show recipe for ' + current()!.name">
+      @if (!flipped()) {
+        <span class="category">{{ current()!.category }}</span>
+        <h2>{{ current()!.name }}</h2>
+        <p class="prompt">How do you craft this? Click or press Space to flip.</p>
+      } @else {
+        <h2>{{ current()!.name }}</h2>
+        @if (current()!.grid.length) {
+          <div class="grid" role="img"
+               [attr.aria-label]="'Crafting grid for ' + current()!.name">
+            @for (row of current()!.grid; track $index) {
+              <div class="row">
+                @for (cell of row; track $index) {
+                  <div class="cell" [class.empty]="!cell">{{ cell }}</div>
+                }
+              </div>
+            }
+          </div>
+        } @else {
+          <ul class="list">
+            @for (ing of current()!.fallbackList; track $index) { <li>{{ ing }}</li> }
+          </ul>
+        }
+        <p class="meta">Station: {{ current()!.station }} · Makes: {{ current()!.output }}</p>
+      }
+    </button>
+
+    @if (flipped()) {
+      <div class="actions">
+        <button type="button" class="action bad" (click)="mark(false)">← Still learning</button>
+        <button type="button" class="action good" (click)="mark(true)">Got it →</button>
+      </div>
+    } @else {
+      <p class="hint">Flip the card first, then rate yourself.</p>
+    }
+
+    <p class="score">Got it: {{ gotIt() }} · Still learning: {{ learning() }}</p>
+  }
+
+  <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
+</section>

@@ -1,0 +1,74 @@
+.flash { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+.filter {
+  padding: 0.6rem 0.8rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 4px solid var(--border);
+  cursor: pointer;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+}
+.filter.active { background: var(--grass-dark); border-color: var(--grass); }
+
+.progress, .score, .hint { color: var(--muted); }
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--panel);
+  color: var(--text);
+  border: 4px solid var(--border);
+  box-shadow: inset 4px 4px 0 var(--panel-light), inset -4px -4px 0 #171c23;
+  padding: 1.5rem 1rem;
+  cursor: pointer;
+}
+.card:hover { border-color: var(--gold); }
+.card h2 { color: var(--grass); font-size: 1.1rem; margin: 0; }
+.category { text-transform: capitalize; color: var(--muted); }
+.prompt, .meta { color: var(--muted); margin: 0; }
+
+.grid { display: flex; flex-direction: column; gap: 4px; }
+.row { display: flex; gap: 4px; justify-content: center; }
+.cell {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  background: var(--bg);
+  border: 3px solid var(--border);
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+.cell.empty { background: #0e1115; }
+@media (max-width: 480px) { .cell { width: 64px; height: 64px; font-size: 0.7rem; } }
+
+.list { text-align: left; color: var(--text); }
+
+.actions { display: flex; gap: 1rem; margin: 1rem 0; flex-wrap: wrap; justify-content: center; }
+.action {
+  padding: 0.9rem 1.2rem;
+  color: var(--text);
+  border: 4px solid var(--border);
+  background: var(--panel-light);
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+.action.good { background: var(--grass-dark); border-color: var(--grass); }
+.action.bad { border-color: var(--danger); }
+.action:hover { filter: brightness(1.2); }
+
+.done { margin-top: 2rem; }
+.error { color: var(--danger); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

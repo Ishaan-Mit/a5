@@ -1,1 +1,55 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #14171c;          /* deepslate */
+  --panel: #232932;       /* card surface */
+  --panel-light: #323b47; /* hover / raised */
+  --border: #0b0d10;      /* near-black outline */
+  --text: #e5e9d2;
+  --muted: #5f6254;
+  --grass: #3eb5be;       /* primary accent */
+  --grass-dark: #34676b;
+  --gold: #ffd23f;        /* highlight */
+  --danger: #e5484d;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2, h3, .logo {
+  font-family: 'Press Start 2P', monospace;
+  line-height: 1.4;
+}
+h1 { color: var(--grass); font-size: 1.6rem; }
+
+main { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+
+/* Header and footer */
+.site-header, .site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--panel);
+}
+.site-header { border-bottom: 4px solid var(--grass); }
+.site-footer { border-top: 4px solid var(--grass); justify-content: center; color: var(--muted); }
+
+.logo { color: var(--gold); text-decoration: none; font-size: 1rem; }
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid transparent;
+}
+nav a:hover, nav a:focus-visible { border-color: var(--grass); color: var(--grass); }
+
+a { color: var(--gold); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}

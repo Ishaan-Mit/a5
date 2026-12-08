@@ -1,0 +1,11 @@
+.mob-card {
+  background: var(--panel);
+  color: var(--text);
+  border: 4px solid var(--border);
+  box-shadow: inset 4px 4px 0 var(--panel-light), inset -4px -4px 0 #171c23;
+  padding: 2rem 1rem;
+  cursor: pointer;
+}
+.mob-card:hover:not(:disabled) { border-color: var(--gold); }
+.mob-card.correct { border-color: var(--grass); background: #1f3a14; }
+.mob-card .hp { color: var(--gold); font-size: 1.5rem; }

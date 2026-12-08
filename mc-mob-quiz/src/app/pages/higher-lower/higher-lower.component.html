@@ -1,1 +1,50 @@
-<p>higher-lower works!</p>
+<section class="game">
+  <h1>Which mob has more HP?</h1>
+
+  @if (loading()) {
+    <p>Loading mobs…</p>
+  } @else if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  } @else {
+    <div class="scoreboard">
+      <span>Streak: {{ score() }}</span>
+      <span>Best: {{ best() }}</span>
+    </div>
+
+    <div class="matchup">
+      <button class="mob-card"
+              [attr.data-type]="left()?.type"
+              [class.correct]="winnerSide() === 'left'"
+              [disabled]="revealed() || gameOver()"
+              (click)="guess('left')">
+        <span class="type">{{ left()?.type }}</span>
+        <h2>{{ left()?.name }}</h2>
+        <p class="hp">{{ revealed() ? left()?.hp + ' HP' : '? HP' }}</p>
+      </button>
+
+      <button class="mob-card"
+              [attr.data-type]="right()?.type"
+              [class.correct]="winnerSide() === 'right'"
+              [disabled]="revealed() || gameOver()"
+              (click)="guess('right')">
+        <span class="type">{{ right()?.type }}</span>
+        <h2>{{ right()?.name }}</h2>
+        <p class="hp">{{ revealed() ? right()?.hp + ' HP' : '? HP' }}</p>
+      </button>
+    </div>
+
+    <p class="sr-only" aria-live="polite">{{ announcement() }}</p>
+
+    @if (revealed() && pickedCorrect() !== null) {
+      <p class="feedback" [class.bad]="!pickedCorrect()">
+        {{ pickedCorrect() ? '✔ Correct!' : '✘ Wrong!' }}
+      </p>
+    }
+
+    @if (gameOver()) {
+      <button #playAgain class="play-again" (click)="start()">Play again</button>
+    }
+
+    <p class="hint">Controls: use the left and right arrow keys to choose a mob.</p>
+  }
+</section>

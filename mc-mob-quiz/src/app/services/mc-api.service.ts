@@ -14,7 +14,7 @@ export class McApiService {
   async list(resource: string, params: Record<string, string> = {}): Promise<any[]> {
     const qs = new URLSearchParams(params).toString();
     const key = `${resource}?${qs}`;
-    if (!this.cache.clear.has(key)) {
+    if (!this.cache.has(key)) {
       const res: any = await firstValueFrom(
         this.http.get(`${this.base}/${resource}?${qs}`)
       );

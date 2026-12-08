@@ -8,7 +8,7 @@ Note: the README template uses the word "app" to mean the "website" OR "mobile a
 
 ## Project Basics
 1. What framework(s) did you use?
-angular
+Angular
 
 
 2. How can we run your app? Let us know any packages that need to be installed, what folder to start in, and either what file to open or what command(s) to run.
